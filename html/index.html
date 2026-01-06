@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Shop - فروشگاه دیسکورد پریمیوم</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-section">
+            <div class="logo">🛒</div>
+            <div class="logo-text">
+                <h1>Discord Shop</h1>
+                <p>بهترین سرویس‌های دیسکورد با قیمت مناسب</p>
+            </div>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#">خانه</a>
+            <a href="#">محصولات</a>
+            <select class="lang-select">
+                <option>🌐 فارسی</option>
+                <option>English</option>
+            </select>
+        </nav>
+
+        <div class="user-section">
+            <button class="user-button" id="userButton">
+                <span>👤</span>
+                <span id="userText">وارد شوید</span>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+                <div class="dropdown-item" onclick="openProfile()">
+                    <span>👤</span>
+                    <span>پروفایل</span>
+                </div>
+                <div class="dropdown-item" onclick="openPanel()">
+                    <span>📦</span>
+                    <span>پنل مدیریت</span>
+                </div>
+                <div class="dropdown-item logout" onclick="logout()">
+                    <span>🚪</span>
+                    <span>خروج</span>
+                </div>
+            </div>
+            <span class="cart-icon">🛒</span>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>ورود به حساب</h2>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>ایمیل</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>رمز عبور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-button">ورود</button>
+            </form>
+            <div class="register-link">
+                حساب کاربری ندارید؟ <a href="#" onclick="switchToRegister(event)">ثبت نام کنید</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>فروشگاه دیسکورد پریمیوم</h2>
+        <p>بهترین سرویس‌های دیسکورد با قیمت مناسب</p>
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="جستجوی محصولات...">
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="categories">
+        <button class="category-tab active">همه محصولات</button>
+        <button class="category-tab">نیترو</button>
+        <button class="category-tab">بات‌ها</button>
+        <button class="category-tab">بوست سرور</button>
+        <button class="category-tab">ممبر</button>
+    </div>
+
+    <!-- Products -->
+    <div class="products-container">
+        <div class="products-grid">
+            <!-- Products will be rendered here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">تماس با ما</a>
+            <a href="#">حریم خصوصی</a>
+            <a href="#">قوانین</a>
+        </div>
+        <p class="copyright">© 2024 Discord Shop. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script src="../javascript/home.js">
+
+    </script>
+</body>
+</html>

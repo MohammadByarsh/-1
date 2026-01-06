@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت - Discord Shop</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="logo-section">
+            <div class="logo">📦</div>
+            <div class="logo-text">
+                <h1>پنل مدیریت</h1>
+                <p>مدیریت محصولات</p>
+            </div>
+        </div>
+        <a href="#" class="back-button">
+            <span>←</span>
+            <span>بازگشت</span>
+        </a>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon red">💲</div>
+            <div class="stat-info">
+                <h3>درآمد کل</h3>
+                <p>$4.99</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon blue">📋</div>
+            <div class="stat-info">
+                <h3>تعداد سفارشات</h3>
+                <p>2</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">📦</div>
+            <div class="stat-info">
+                <h3>محصولات</h3>
+                <p>6</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon purple">👥</div>
+            <div class="stat-info">
+                <h3>تعداد کاربران</h3>
+                <p>24</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="content-card">
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" data-tab="products">
+                    <span>📦</span>
+                    <span>محصولات</span>
+                </div>
+                <div class="tab" data-tab="orders">
+                    <span>📋</span>
+                    <span>سفارشات</span>
+                </div>
+                <div class="tab" data-tab="users">
+                    <span>👥</span>
+                    <span>کاربران</span>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div class="tab-content active" id="products">
+                <div class="section-header">
+                    <h2>مدیریت محصولات</h2>
+                    <button class="add-button" onclick="openAddProductModal()">
+                        <span>+</span>
+                        <span>افزودن محصول</span>
+                    </button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>نام محصول</th>
+                            <th>قیمت</th>
+                            <th>دسته‌بندی</th>
+                            <th>موجودی</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable">
+                        <tr>
+                            <td>#1</td>
+                            <td>نیترو کلاسیک</td>
+                            <td class="price">$4.99</td>
+                            <td><span class="category-badge">nitro</span></td>
+                            <td>50</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(1)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(1)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#2</td>
+                            <td>نیترو کامل</td>
+                            <td class="price">$9.99</td>
+                            <td><span class="category-badge">nitro</span></td>
+                            <td>30</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(2)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(2)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#3</td>
+                            <td>بات موزیک</td>
+                            <td class="price">$3.99</td>
+                            <td><span class="category-badge">bots</span></td>
+                            <td>100</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(3)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(3)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#4</td>
+                            <td>بات مدیریت</td>
+                            <td class="price">$5.99</td>
+                            <td><span class="category-badge">bots</span></td>
+                            <td>80</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(4)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(4)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#5</td>
+                            <td>بوست سرور</td>
+                            <td class="price">$14.99</td>
+                            <td><span class="category-badge">boosts</span></td>
+                            <td>20</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(5)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(5)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#6</td>
+                            <td>افزایش ممبر</td>
+                            <td class="price">$19.99</td>
+                            <td><span class="category-badge">members</span></td>
+                            <td>15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="icon-button edit" onclick="editProduct(6)">✏️</button>
+                                    <button class="icon-button delete" onclick="deleteProduct(6)">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-content" id="orders">
+                <div class="section-header">
+                    <h2>سفارشات</h2>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>شماره</th>
+                            <th>کاربر</th>
+                            <th>مبلغ</th>
+                            <th>تاریخ</th>
+                            <th>وضعیت</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>user123</td>
+                            <td class="price">$4.99</td>
+                            <td>2024-01-15</td>
+                            <td>
+                                <div class="status-dropdown">
+                                    <span class="status-badge completed" onclick="toggleStatusMenu(this)">تکمیل شده</span>
+                                    <div class="status-menu">
+                                        <div class="status-option" onclick="changeStatus(this, 'تکمیل شده', 'completed')">تکمیل شده</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'در انتظار', 'pending')">در انتظار</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'در حال پردازش', 'processing')">در حال پردازش</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'لغو شده', 'cancelled')">لغو شده</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#1002</td>
+                            <td>gamer_pro</td>
+                            <td class="price">$14.99</td>
+                            <td>2024-01-16</td>
+                            <td>
+                                <div class="status-dropdown">
+                                    <span class="status-badge processing" onclick="toggleStatusMenu(this)">در حال پردازش</span>
+                                    <div class="status-menu">
+                                        <div class="status-option" onclick="changeStatus(this, 'تکمیل شده', 'completed')">تکمیل شده</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'در انتظار', 'pending')">در انتظار</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'در حال پردازش', 'processing')">در حال پردازش</div>
+                                        <div class="status-option" onclick="changeStatus(this, 'لغو شده', 'cancelled')">لغو شده</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-content" id="users">
+                <div class="section-header">
+                    <h2>کاربران</h2>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>نام کاربری</th>
+                            <th>ایمیل</th>
+                            <th>نقش</th>
+                            <th>تاریخ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1</td>
+                            <td>admin</td>
+                            <td>admin@shop.com</td>
+                            <td><span class="role-badge">سوپر ادمین</span></td>
+                            <td>2024-01-01</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>افزودن محصول</h2>
+                <button class="close-modal" onclick="closeProductModal()">×</button>
+            </div>
+
+            <form onsubmit="saveProduct(event)">
+                <div class="form-section">
+                    <h3>🇮🇷 فارسی</h3>
+                    <div class="form-group">
+                        <label>نام محصول</label>
+                        <input type="text" id="nameFa" required>
+                    </div>
+                    <div class="form-group">
+                        <label>توضیحات</label>
+                        <textarea id="descFa" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🇬🇧 English</h3>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="nameEn">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="descEn"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🇸🇦 عربي</h3>
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" id="nameAr">
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="descAr"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>قیمت</label>
+                        <input type="number" step="0.01" id="price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>دسته‌بندی</label>
+                        <select id="category" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="nitro">Nitro</option>
+                            <option value="bots">Bots</option>
+                            <option value="boosts">Boosts</option>
+                            <option value="members">Members</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>موجودی</label>
+                        <input type="number" id="stock" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="save-button">
+                    <span>💾</span>
+                    <span>ذخیره</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../javascript/admin.js">
+
+    </script>
+</body>
+</html>
